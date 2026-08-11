@@ -113,7 +113,7 @@ runs:
       run: |
         set -o pipefail
         echo "DELETING ${APIHUB_OWNER}/${API_NAME} snapshots"
-        swaggerhub api:get "${APIHUB_OWNER}/${API_NAME}/" | jq '.apis.[] | select( any(.properties[]; .type == "X-Published" and .value=="false") ) | .properties[] | select(.type == "X-Version")' > unpublished-versions.json
+        swaggerhub api:get "${APIHUB_OWNER}/${API_NAME}/" | jq '.apis[] | select( any(.properties[]; .type == "X-Published" and .value=="false") ) | .properties[] | select(.type == "X-Version")' > unpublished-versions.json
         echo "unpublished-versions ... START"
         cat unpublished-versions.json
         echo "unpublished-versions ... END"
